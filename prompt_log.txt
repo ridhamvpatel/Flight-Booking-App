@@ -1,0 +1,76 @@
+================================================================================
+AEROLUXE FLIGHT BOOKING PROJECT - PROMPT LOG & CONVERSATION HISTORY
+================================================================================
+
+[PROMPT 1 - Initial Requirement & Architecture Design]
+USER:
+You will act as the lead engineer and product designer, using an AI agent to execute 
+your vision while you manage the architecture, review the output, and guide the 
+iterations. Design a flight booking app that have three key features: flight search, 
+Flight booking, capturing user info(the dates of departuring and arrival). I would 
+also like for you to design this app so that it can accomdate both one way trip and 
+round trips. I would also like for this app to have a unique feature called "Destination 
+Preview" this will allow the user to see popular point of interest to visit with pictures. 
+Have 10 sample record for flights from ATL to Toyko, Japan with different airlines. 
+I also want the different airlines to be displayed side by side so that it is easier 
+for the user to compare which airline is best for them. Use SQLLite for database, 
+React for frontend and python for backend.
+
+ACTION TAKEN:
+- Formulated full architecture plan covering SQLite DB schema (flights, POIs, bookings).
+- Created Python Flask API server endpoints for flight list, destination preview, and booking creation.
+- Created React (Vite) frontend with glassmorphism UI, side-by-side comparative airline matrix, 
+  one-way/round-trip date handling, Tokyo destination preview modal, and booking checkout.
+- Seeded database with 10 ATL -> Tokyo flight records across major airlines (Delta, JAL, ANA, 
+  United, Singapore Airlines, Korean Air, Cathay Pacific, American Airlines, Hawaiian, Qatar Airways).
+
+--------------------------------------------------------------------------------
+
+[PROMPT 2 - Automated Browser Verification Notification]
+USER/SYSTEM:
+The open_browser_url tool failed with the following error: failed to create browser 
+context: failed to run playwright manager: failed to install playwright...
+
+ACTION TAKEN:
+- Analyzed browser test runner limitation.
+- Confirmed that backend Flask API (port 5001) and React Vite server (port 5173) are running.
+
+--------------------------------------------------------------------------------
+
+[PROMPT 3 - White Screen Diagnosis & Fix]
+USER:
+it shows me only a white screen
+
+ACTION TAKEN:
+- Inspected frontend build errors via `npm run build`.
+- Identified icon import error in `SearchBar.jsx` (`PlaneDeparture` / `PlaneArrival` imported instead of `PlaneTakeoff` / `PlaneLanding`).
+- Fixed icon imports in `SearchBar.jsx`. Verified clean compilation and successful web page render.
+
+--------------------------------------------------------------------------------
+
+[PROMPT 4 - Color Scheme & Professional Theme Update]
+USER:
+I would like for you to change the colors of the website so that it looks a bit more 
+professional. Here are the colors i would like for you to change it to.
+
+Primary: #2563EB (Blue)
+Background: #F8FAFC (Very light gray)
+Cards: #FFFFFF (White)
+Text: #1F2937 (Dark gray)
+Accent: #10B981 (Green for confirmations/success)
+Buttons: Blue with white text
+
+ACTION TAKEN:
+- Updated design system CSS tokens in `src/index.css`.
+- Updated text, container, and modal background styling across `Header.jsx`, `App.jsx`, `AirlineComparisonGrid.jsx`, and `BookingReceiptModal.jsx`.
+- Verified production build and live reloading at `http://localhost:5173`.
+
+--------------------------------------------------------------------------------
+
+[PROMPT 5 - Export Prompt Log]
+USER:
+give me the prompt log in a txt file
+
+ACTION TAKEN:
+- Exported structured prompt log to `prompt_log.txt` in project workspace.
+================================================================================
